@@ -1,30 +1,42 @@
-# README #
+# EMSA — SMART ECO (`emsa-front`)
 
-This README would normally document whatever steps are necessary to get your application up and running.
+Frontend web de monitoreo para equipos de telemedición y detección/ausencia de tensión de **EMSA** (proyecto *Vertebra Soluciones*).
 
-### What is this repository for? ###
+## Stack
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+- **React 18** + **TypeScript** + **Vite 2**
+- **Ant Design 4** + **Tailwind CSS 3** + **Framer Motion**
+- **React Router v6**
+- **IndexedDB** (`src/db/metersDb.ts`) sembrado automáticamente desde el catálogo estático en `src/data/Meters.ts`
 
-### How do I get set up? ###
+## Estructura principal
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+```text
+src/
+├── App.tsx                     # Router, layout principal y carga lazy de páginas
+├── App.css                     # Estilos base y scrollbars estándar con fallback
+├── components/
+│   ├── DataComponent.tsx       # Hoja de vida, instalación y mantenimiento de equipos
+│   ├── Footer.tsx
+│   ├── Navbar.tsx
+│   └── SideBar.tsx
+├── contexts/
+│   └── ContextProvider.tsx     # Estado de sesión (sessionStorage) y menú
+├── data/
+│   └── Meters.ts               # Catálogo de equipos (Etapa 1 y Etapa 2)
+├── db/
+│   └── metersDb.ts             # Base de datos interna IndexedDB + normalizador de esquema
+└── pages/
+    ├── Home.tsx                # Acceso a tableros
+    ├── Login.tsx               # Pantalla de ingreso
+    ├── Meters.tsx              # Tablero de estado de medidores por etapa
+    └── Tensionlack.tsx         # Tablero embebido de Looker Studio
+```
 
+## Scripts
 
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact.
+```bash
+yarn dev       # Servidor de desarrollo Vite
+yarn build     # Chequeo TypeScript (tsc) + build de producción
+yarn preview   # Vista previa del build
+```

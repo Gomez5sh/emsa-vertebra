@@ -1,132 +1,56 @@
 import "./App.css";
-import { Spin, message } from "antd";
-import Logo from "./data/LogosEMSAs2.png";
-import { lazy, Suspense, useEffect } from "react";
+import { Spin } from "antd";
+import { CSSProperties, lazy, Suspense } from "react";
 import { useContextState } from "./contexts/ContextProvider";
-import { Navbar, Footer, SideBar } from "./components/Index";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Navbar, Footer } from "./components/Index";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-const loadng: any = {
-  with: "100vw",
-  height: "100vh",
-  margin: "20px 0",
-  marginBottom: 20,
-  padding: "30px 50px",
-  textAlign: "center",
-  borderRadius: 4,
+const LoginPage = lazy(() => import("./pages/Login"));
+const HomePage = lazy(() => import("./pages/Home"));
+const MeterPage = lazy(() => import("./pages/Meters"));
+const TensionlackPage = lazy(() => import("./pages/Tensionlack"));
+
+const loadingStyle: CSSProperties = {
+  width: "100%",
+  minHeight: "60vh",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
 };
 
 function App() {
-  const LoginPage = lazy(() => import("./pages/Login"));
-  const HomePage = lazy(() => import("./pages/Home"));
-  const MeterPage = lazy(() => import("./pages/Meters"));
-  const TensionlackPage = lazy(() => import("./pages/Tensionlack"));
-
-  const { activeMenu, login, setLogin, setUser, setActiveMenu } =
-    useContextState();
-
-  useEffect(() => {
-    setActiveMenu(false);
-    setLogin(false);
-    setUser({
-      user: {
-        name: "",
-        email: "",
-      },
-    });
-    message.success("Sesión cerrada");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    if (!login && window.location.pathname !== "/") {
-      window.location.replace("/");
-    }
-  }, [login]);
+  const { login } = useContextState();
 
   return (
-    <div>
-      <BrowserRouter>
-        <div
-          className={`flex relative dark:bg-main-dark-bg ${
-            loadng ? "w-screen" : ""
-          }`}
-        >
-          <div className="fixed right-0 bottom-4" style={{ zIndex: "1000000" }}>
-            <img
-              src={Logo}
-              alt="emsa-logo"
-              style={{
-                width: "113px",
-                height: "40px",
-                marginRight: "0px",
-                padding: "0px",
-              }}
-            />
-          </div>
-          {activeMenu && login ? (
-            <div className="w-72 fixed sidebar dark:bg-secundary-dark-bg bg-white">
-              <SideBar />
-            </div>
-          ) : (
-            <div className="w-0 dark:bg-secundary-dark-bg">
-              <SideBar />
-            </div>
-          )}
-          <div
-            className={`w-full bg-main-bg dark:bg-main-bg min-h-screen  ${
-              activeMenu && login ? "md:ml-72" : "flex-2"
-            }`}
-          >
-            <div className="fixed md:static bg-main-bg dark:bg-main-dark-bg navbar w-full">
-              <Navbar />
-            </div>
-            <div>
+    <BrowserRouter>
+      {!login ? (
+        <Suspense fallback={<Spin style={loadingStyle} />}>
+          <Routes>
+            <Route path="/" element={<LoginPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      ) : (
+        <div className="app-shell flex flex-col min-h-screen w-full">
+          <header className="sticky top-0 navbar w-full">
+            <Navbar />
+          </header>
+
+          <main className="flex-1 px-4 py-5 md:px-6 md:py-6 max-w-7xl w-full mx-auto">
+            <Suspense fallback={<Spin style={loadingStyle} />}>
               <Routes>
-                {login ? (
-                  <>
-                    <Route
-                      path="/"
-                      element={
-                        <Suspense fallback={<Spin style={loadng} />}>
-                          <HomePage />
-                        </Suspense>
-                      }
-                    />
-                    <Route
-                      path="/tension"
-                      element={
-                        <Suspense fallback={<Spin style={loadng} />}>
-                          <TensionlackPage />
-                        </Suspense>
-                      }
-                    />
-                    <Route
-                      path="/medidores"
-                      element={
-                        <Suspense fallback={<Spin style={loadng} />}>
-                          <MeterPage />
-                        </Suspense>
-                      }
-                    />
-                  </>
-                ) : (
-                  <Route
-                    path="/"
-                    element={
-                      <Suspense fallback={<Spin style={loadng} />}>
-                        <LoginPage />
-                      </Suspense>
-                    }
-                  />
-                )}
+                <Route path="/" element={<HomePage />} />
+                <Route path="/tension" element={<TensionlackPage />} />
+                <Route path="/medidores" element={<MeterPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
-            </div>
-            <Footer />
-          </div>
+            </Suspense>
+          </main>
+
+          <Footer />
         </div>
-      </BrowserRouter>
-    </div>
+      )}
+    </BrowserRouter>
   );
 }
 

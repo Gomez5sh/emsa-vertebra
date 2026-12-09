@@ -1,9 +1,25 @@
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --emsa-navy: #081c3a;
+  --emsa-navy-elevated: #0f294f;
+  --emsa-green: #15803d;
+  --emsa-bg: #f4f6f9;
+  --emsa-surface: #ffffff;
+  --emsa-border: #e2e8f0;
+  --emsa-text: #0f172a;
+  --emsa-muted: #475569;
+  --scrollbar-thumb: #94a3b8;
+  --scrollbar-track: #f1f5f9;
+}
 
 body {
   margin: 0;
   padding: 0;
-  font-family: "Open Sans", sans-serif;
+  background-color: var(--emsa-bg);
+  color: var(--emsa-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 @tailwind base;
